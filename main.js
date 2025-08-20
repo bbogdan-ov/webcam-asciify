@@ -180,6 +180,8 @@ async function main(width, height) {
 
 // TODO: add "allow" button
 addEventListener("click", () => {
+	if (initialized) return;
+
 	navigator.mediaDevices
 		.getUserMedia({ video: true, audio: false })
 		.then(stream => {
